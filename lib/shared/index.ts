@@ -4,6 +4,7 @@ import {
   ManagementStytchError,
   ManagementStytchErrorJSON,
 } from "./errors";
+import { validatePath } from "./paths";
 
 export interface fetchConfig {
   baseURL: string;
@@ -25,6 +26,7 @@ export async function request<T>(
   fetchConfig: fetchConfig,
   requestConfig: requestConfig
 ): Promise<T> {
+  validatePath(requestConfig.url);
   const url = new URL(requestConfig.url, fetchConfig.baseURL);
   if (requestConfig.params) {
     Object.entries(requestConfig.params).forEach(([key, value]) => {
